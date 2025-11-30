@@ -1,0 +1,79 @@
+// .devcontainer/devcontainer.json
+{
+  "name": "Svelte Dev Environment (Docker)",
+  "dockerComposeFile": ["../docker-compose.yml"],
+  "service": "svelte-frontend",
+  "workspaceFolder": "/data/app",
+  "containerEnv": {
+    "SHELL": "/bin/bash"
+  },
+  "postCreateCommand": "echo 'Container ready!'",
+  "remoteUser": "root",
+  // "remoteUser": "${localEnv:USERNAME}",
+  // "updateRemoteUserUID": false,
+  // "containerUser": "${localEnv:USERNAME}",
+  // "features": {
+  //   "ghcr.io/nils-geistmann/devcontainers-features/create-remote-user:0": {}
+  // },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "[svelte]": {
+          "editor.defaultFormatter": "svelte.svelte-vscode",
+          "editor.formatOnSave": true
+        },
+        "explorer.fileNesting.enabled": true,
+        "explorer.fileNesting.expand": false,
+        "explorer.fileNesting.patterns": {
+          "+*.svelte": "+${capture}.js, +${capture}.server.js, +${capture}.ts, +${capture}.server.ts",
+          "*.svelte": "${capture}.stories.svelte,${capture}.stories.ts"
+        },
+        "explorer.sortOrder": "filesFirst",
+        "workbench.editor.customLabels.patterns": {
+          // ─── +page ────────────────────────────────────────────────────────────────
+          // Component
+          "**/routes/**/*/+page.svelte": "${dirname} ❱ page",
+          "**/routes/+page.svelte": "/ ❱ page",
+          // Page Data
+          "**/routes/**/*/+page.[tj]s": "${dirname} ❱ page",
+          "**/routes/+page.[tj]s": "/ ❱ page",
+          // Page Server Data
+          "**/routes/**/*/+page.server.[tj]s": "${dirname} ❱ page.server",
+          "**/routes/+page.server.[tj]s": "/ ❱ page.server",
+
+          // ─── +error ───────────────────────────────────────────────────────────────
+          "**/routes/**/*/+error.svelte": "${dirname} ❱ error",
+          "**/routes/+error.svelte": "/ ❱ error",
+
+          // ─── +layout ──────────────────────────────────────────────────────────────
+          // Component
+          "**/routes/**/*/+layout.svelte": "${dirname} ❱ layout",
+          "**/routes/+layout.svelte": "/ ❱ layout",
+          // Layout Data
+          "**/routes/**/*/+layout.[tj]s": "${dirname} ❱ layout",
+          "**/routes/+layout.[tj]s": "/ ❱ layout",
+          // Page Layout Data
+          "**/routes/**/*/+layout.server.[tj]s": "${dirname} ❱ layout.server",
+          "**/routes/+layout.server.[tj]s": "/ ❱ layout.server",
+
+          // ─── +server ──────────────────────────────────────────────────────────────
+          "**/routes/**/*/+server.[tj]s": "${dirname} ❱ API",
+          "**/routes/+server.[tj]s": "/ ❱ API"
+        }
+      },
+      "extensions": [
+        "svelte.svelte-vscode",
+        "ardenivanov.svelte-intellisense",
+        "bradlc.vscode-tailwindcss",
+        "rangav.vscode-thunder-client",
+        "eamodio.gitlens",
+        "esbenp.prettier-vscode",
+        "mtxr.sqltools",
+        "mtxr.sqltools-driver-mysql",
+        "shyykoserhiy.git-autoconfig",
+        "EditorConfig.EditorConfig"
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+services:
+  svelte-frontend:
+    env_file:
+      - .env
+    # Securely mounting your local ssh config for use in the container
+    secrets:
+      - user_ssh_key
+    build:
+      context: .
+      dockerfile: .devcontainer/svelte/Dockerfile
+      args:
+        NODE_VERSION: ${NODE_VERSION}
+        NODE_LINUX_DISTRO: ${NODE_LINUX_DISTRO}
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+        # For if you want to push changes to github from within the container
+        # SSH: ${SSH}
+        SSH_LOCAL_PATH: ${SSH_LOCAL_PATH}
+        SSH_LOCAL_KEY: ${SSH_LOCAL_KEY}
+        SSH_GIT_ALIAS: ${SSH_GIT_ALIAS}
+        SSH_GIT_USER: ${SSH_GIT_USER}
+        SSH_GIT_HOSTNAME: ${SSH_GIT_HOSTNAME}
+        SSH_PORT: ${SSH_PORT}
+        SSH_IDENTITIES_ONLY: ${SSH_IDENTITIES_ONLY}
+        SSH_STRICT_HOST_KEY_CHECKING: ${SSH_STRICT_HOST_KEY_CHECKING}
+    environment:
+      NODE_ENV: ${ENVIRONMENT}
+      # Set
+      # SSH_AUTH_SOCK: /ssh-agent
+    container_name: svelte-frontend
+    volumes:
+      - ./svelte-frontend:/data/app
+      # - /data/app/node_modules
+      # Set your container to use ssh-agent from your host machine
+      # This requires some changes on Mac to work right
+      # - ${SSH_AUTH_SOCK}:/ssh-agent:ro
+      # If you're on Mac, this might work instead of the above for SSH:
+      # - ${SSH_LOCAL_PATH}:/home/${USERNAME}/.ssh:ro
+      # - ${SSH_LOCAL_PATH}:/root/.ssh:ro
+    ports:
+      - "5500:5173"
+    working_dir: /data/app
+    restart: no
+    networks:
+      - svelte_dev_network
+
+networks:
+  svelte_dev_network:
+    driver: bridge
+# Use secrets to mount SSH config and files for securitry
+secrets:
+  user_ssh_key:
+    file: "${SSH_LOCAL_PATH}/${SSH_LOCAL_KEY}"
